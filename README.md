@@ -111,4 +111,4 @@ selected name and permission to delete content posted from that device.
 ## Important
 
 Do not remove the `DB`, `BUCKET` or `TEAM_LEADER_PIN` bindings. They power the
-communication and photo features.
+communication and photo features. 
