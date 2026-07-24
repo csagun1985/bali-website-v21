@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   const deleteToken = request.headers.get("x-message-delete-token") || "";
   const teamLeaderMode = isTeamLeader(request.headers.get("x-team-leader-pin") || "");
   const DB = await ready();
-  const { results } = await DB.prepare("SELECT id, author_name, body, delete_token, created_at FROM trip_team_messages WHERE group_id = ? ORDER BY created_at ASC").bind(groupId).all<{ id: string; author_name: string; body: string; delete_token: string; created_at: string }>();
+  const { results } = await DB.prepare("SELECT id, author_name, body, delete_token, created_at FROM trip_team_messages WHERE group_id = ? ORDER BY created_at DESC").bind(groupId).all<{ id: string; author_name: string; body: string; delete_token: string; created_at: string }>();
   return Response.json({ teamLeaderMode, messages: results.map(({ delete_token, ...message }) => ({ ...message, canDelete: teamLeaderMode || Boolean(deleteToken && deleteToken === delete_token) })) });
 }
 
